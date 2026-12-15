@@ -13,7 +13,7 @@ All database ports are bound strictly to `127.0.0.1` (never exposed publicly on 
 | `postgres` | `rdw_postgres:5432` | `127.0.0.1:5434` | OLTP (3NF), Staging, Observability, CDC Lab |
 | `clickhouse` | `rdw_clickhouse:8123` / `9000` | `127.0.0.1:8123` / `9000` | Columnar OLAP (Star Schema + SCD2) |
 | `api` | `rdw_api:8000` | `127.0.0.1:8000` | FastAPI (`/health`, `/api/v1/sales`, `/docs`) |
-| `airflow` | `airflow:8080` | `127.0.0.1:8080` | Optional profile (`--profile airflow`) |
+| `airflow` | `airflow:8081` | `127.0.0.1:8081` | Optional profile (`--profile airflow`) |
 
 ## Quick Start (for Teammates & Evaluators)
 
