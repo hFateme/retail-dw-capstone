@@ -1,0 +1,30 @@
+cat << 'EOF' > .gitignore
+# Secrets & local env
+.env
+*.pem
+*.key
+
+# Large datasets (keep scripts and README in Git, ignore raw data folders)
+data/dev/
+data/standard/
+data/generated_*/
+*.gz
+*.parquet
+*.db
+
+# Python & IDE
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
+
+# Airflow & Docker local logs/volumes
+airflow/logs/*
+!airflow/logs/.gitkeep
+pgdata/
+chdata/
+EOF
