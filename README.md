@@ -46,3 +46,4 @@ Copy the provided `dev/` and `standard/` datasets into `data/` (or regenerate of
 * **Kubernetes Validation Job (`kind`):**
   `kubectl apply -f k8s_lab/validation_job.yaml && kubectl logs job/retail-dw-validation-job`
 
+# retail-dw-capstone
