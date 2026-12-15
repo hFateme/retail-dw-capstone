@@ -25,22 +25,22 @@ run_step "2. Start core Docker stack (PostgreSQL OLTP + ClickHouse OLAP + API)" 
   docker compose up -d
 
 run_step "3. Load Raw -> Staging -> PostgreSQL OLTP (${DATASET})" \
-  docker exec rch_etl python /app/etl/ingest.py --dataset "${DATASET}" --batch all
+  docker exec rdw_etl python /app/etl/ingest.py --dataset "${DATASET}" --batch all
 
 run_step "4. Run isolated Quality Fixture test (${DATASET})" \
-  docker exec rch_etl python /app/etl/quality_fixture_test.py --dataset "${DATASET}"
+  docker exec rdw_etl python /app/etl/quality_fixture_test.py --dataset "${DATASET}"
 
 run_step "5. Transform OLTP -> ClickHouse Star Schema & SCD2 (${DATASET})" \
-  docker exec rch_etl python /app/etl/transform_olap.py --dataset "${DATASET}" --batch all
+  docker exec rdw_etl python /app/etl/transform_olap.py --dataset "${DATASET}" --batch all
 
 run_step "6. Run exact 0-diff Financial Reconciliation (${DATASET})" \
-  docker exec rch_etl python /app/etl/reconcile.py --dataset "${DATASET}"
+  docker exec rdw_etl python /app/etl/reconcile.py --dataset "${DATASET}"
 
 run_step "7. Run 4 Analytical Queries & Generate 3 Charts (${DATASET})" \
-  bash -c "docker exec rch_etl python /app/etl/run_analytics.py --dataset '${DATASET}' && docker exec rch_etl python /app/reports/charts.py --dataset '${DATASET}'"
+  bash -c "docker exec rdw_etl python /app/etl/run_analytics.py --dataset '${DATASET}' && docker exec rdw_etl python /app/reports/charts.py --dataset '${DATASET}'"
 
 run_step "8. Run Pytest Unit Tests" \
-  docker exec rch_etl pytest -v /app/tests/test_pipeline.py
+  docker exec rdw_etl pytest -v /app/tests/test_pipeline.py
 
 echo "=========================================="
 echo "[SUCCESS] Full Retail DW ClickHouse pipeline passed for '${DATASET}'!"
